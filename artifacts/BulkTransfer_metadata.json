@@ -1,0 +1,151 @@
+{
+	"compiler": {
+		"version": "0.8.30+commit.73712a01"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "sender",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "totalAmount",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "recipientCount",
+						"type": "uint256"
+					}
+				],
+				"name": "BulkTransferCompleted",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "recipient",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "amount",
+						"type": "uint256"
+					}
+				],
+				"name": "TransferFailed",
+				"type": "event"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address[]",
+						"name": "recipients",
+						"type": "address[]"
+					}
+				],
+				"name": "disperseEqual",
+				"outputs": [],
+				"stateMutability": "payable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address[]",
+						"name": "recipients",
+						"type": "address[]"
+					},
+					{
+						"internalType": "uint256[]",
+						"name": "amounts",
+						"type": "uint256[]"
+					}
+				],
+				"name": "disperseUnequal",
+				"outputs": [],
+				"stateMutability": "payable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "withdraw",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"stateMutability": "payable",
+				"type": "receive"
+			}
+		],
+		"devdoc": {
+			"details": "Gas-optimized contract for sending ETH/BASE to multiple addresses",
+			"kind": "dev",
+			"methods": {
+				"disperseEqual(address[])": {
+					"details": "Sends equal amounts to multiple recipients",
+					"params": {
+						"recipients": "Array of recipient addresses"
+					}
+				},
+				"disperseUnequal(address[],uint256[])": {
+					"details": "Sends different amounts to multiple recipients",
+					"params": {
+						"amounts": "Array of amounts (in wei) for each recipient",
+						"recipients": "Array of recipient addresses"
+					}
+				},
+				"withdraw()": {
+					"details": "Allows contract owner to withdraw stuck funds (emergency)"
+				}
+			},
+			"title": "BulkTransfer",
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"contracts/Transfer.sol": "BulkTransfer"
+		},
+		"evmVersion": "prague",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"contracts/Transfer.sol": {
+			"keccak256": "0x9224a48666a6cc2a1250955da1d9118b3bdfb3860dffe5386cbcf2774107165a",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://f5275fbc3f1e3106ae78d6a76bc7dac04f289fe4d8d78640294e44516cef911f",
+				"dweb:/ipfs/QmNiovbQQ2v8WKwHzmDX1qcwz5aJbLN1UCwA2pAPz55grd"
+			]
+		}
+	},
+	"version": 1
+}
