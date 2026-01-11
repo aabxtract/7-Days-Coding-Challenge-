@@ -1,0 +1,244 @@
+{
+	"compiler": {
+		"version": "0.8.30+commit.73712a01"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "delegator",
+						"type": "address"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "fromDelegate",
+						"type": "address"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "toDelegate",
+						"type": "address"
+					}
+				],
+				"name": "DelegationChanged",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "delegator",
+						"type": "address"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "delegate",
+						"type": "address"
+					}
+				],
+				"name": "DelegationRevoked",
+				"type": "event"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "delegate",
+						"type": "address"
+					}
+				],
+				"name": "delegateTo",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"name": "delegatedPower",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"name": "delegates",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "account",
+						"type": "address"
+					}
+				],
+				"name": "getDelegate",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "account",
+						"type": "address"
+					}
+				],
+				"name": "getDelegatedPower",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "account",
+						"type": "address"
+					}
+				],
+				"name": "hasDelegated",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "revokeDelegation",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"details": "A simple contract for delegating voting power or permissions to another address",
+			"kind": "dev",
+			"methods": {
+				"delegateTo(address)": {
+					"details": "Delegate voting power to another address",
+					"params": {
+						"delegate": "The address to delegate to"
+					}
+				},
+				"getDelegate(address)": {
+					"details": "Get the delegate for a specific address",
+					"params": {
+						"account": "The address to check"
+					},
+					"returns": {
+						"_0": "The delegate address (address(0) if not delegated)"
+					}
+				},
+				"getDelegatedPower(address)": {
+					"details": "Get the total delegated power for an address",
+					"params": {
+						"account": "The address to check"
+					},
+					"returns": {
+						"_0": "The number of addresses delegating to this address"
+					}
+				},
+				"hasDelegated(address)": {
+					"details": "Check if an address has delegated their power",
+					"params": {
+						"account": "The address to check"
+					},
+					"returns": {
+						"_0": "True if the address has delegated, false otherwise"
+					}
+				},
+				"revokeDelegation()": {
+					"details": "Revoke delegation and return voting power to self"
+				}
+			},
+			"title": "SimpleDelegation",
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"contracts/faucet.sol": "SimpleDelegation"
+		},
+		"evmVersion": "prague",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"contracts/faucet.sol": {
+			"keccak256": "0x5c9d0f98f18681d7f73cfee26505fa61d81f7dec215cf47218f2f117302fa308",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://573eb6de6f71d16413d8d171a659b0d477ad2e6398dc34f6aac828df282195f3",
+				"dweb:/ipfs/QmTaQB15AMvUNksqxkh3ZBjs8PLmLUAhXXbaWoDrwNeokr"
+			]
+		}
+	},
+	"version": 1
+}
